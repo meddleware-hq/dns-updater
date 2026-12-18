@@ -131,7 +131,7 @@ Secrets: one token, one Secret, one consumer. Supply chain: no module dependenci
 
 ## Open questions (`OQ#`)
 
-- OQ1: Does the maintainer want an alert on the Job's failure (the alerting stack, ADR-0008)? The Job's failure is visible in the cluster; a rule would be one line.
+- OQ1 (answered 2026-12-18): an alert on failure already exists: the workspace rule `CronJobLastRunFailed` (ADR-0008) covers every CronJob and fires when a run has not succeeded for two hours. The token's expiry (2027-12-18) is checked by the workspace gate `scripts/check-credential-expiry.sh`.
 
 ## Risks (residual)
 
