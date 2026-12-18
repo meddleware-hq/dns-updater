@@ -37,20 +37,25 @@ func main() {
 
 // run is main without the process exit, so the tests can drive it.
 func run(ctx context.Context, getenv func(string) string, dryRun bool) int {
+	// Settings first: a missing or unsafe one stops the run before any file is read or any request is made.
 	cfg, err := config.Load(getenv)
 	if err != nil {
 		return fail("config", err)
 	}
+	// The token is read late and only once, from the mounted file; it stays in this function's variables and the API client.
 	token, err := cfg.ReadToken()
 	if err != nil {
 		return fail("token", err)
 	}
+	// One client with a hard timeout serves both calls; it follows no redirect (see noRedirect).
 	hc := &http.Client{Timeout: cfg.Timeout, CheckRedirect: noRedirect}
+	// Detect before touching DNS: a bad address answer ends the run with nothing written.
 	ip, err := ipdetect.Detect(ctx, hc, cfg.IPSource)
 	if err != nil {
 		return fail("detect", err)
 	}
 	api := cloudflare.New(hc, cfg.APIBase, token, cfg.ZoneID)
+	// A dry run proves the token and the zone settings work (it reads the record) without changing anything: the first run in a new cluster.
 	if dryRun {
 		recs, err := api.ListA(ctx, cfg.Record)
 		if err != nil {
@@ -58,6 +63,7 @@ func run(ctx context.Context, getenv func(string) string, dryRun bool) int {
 		}
 		return report("dry-run", map[string]any{"records": len(recs)})
 	}
+	// The decision itself (create, change or leave) lives in the syncer, where its table is tested.
 	out, err := syncer.Sync(ctx, api, cfg.Record, ip, cfg.TTL, cfg.Comment)
 	if err != nil {
 		return fail("sync", err)
@@ -71,6 +77,7 @@ func noRedirect(*http.Request, []*http.Request) error { return http.ErrUseLastRe
 // report prints one JSON line to standard output and returns 0.
 func report(status string, fields map[string]any) int {
 	fields["status"], fields["version"] = status, version
+	// Marshal cannot fail for these value types, so its error is dropped rather than leaving a branch no test can reach.
 	b, _ := json.Marshal(fields)
 	fmt.Println(string(b))
 	return 0

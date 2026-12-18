@@ -32,6 +32,7 @@ func TestLoadDefaults(t *testing.T) {
 
 // TestLoadRefusals checks that each unsafe setting is refused, and that the message never repeats the value.
 func TestLoadRefusals(t *testing.T) {
+	// Each case overrides one setting of the good environment; the table is the list of unsafe inputs this package must refuse.
 	cases := map[string]map[string]string{
 		"missing token file": {"CF_API_TOKEN_FILE": ""},
 		"missing zone":       {"CF_ZONE_ID": ""},

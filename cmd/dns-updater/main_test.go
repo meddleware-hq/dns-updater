@@ -20,8 +20,11 @@ const token = "tok-SECRET-value"
 // harness starts both servers and returns the environment for a run plus the write counter.
 func harness(t *testing.T, ipLine, existing string) (func(string) string, *atomic.Int32) {
 	t.Helper()
+	// The counter is what the "no write" tests assert on: every request that is not a read adds one.
 	var writes atomic.Int32
+	// The address source answers with the line the test wants to simulate.
 	src := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = io.WriteString(w, ipLine) }))
+	// The API checks the bearer token like the real one does, so a run with the wrong token fails the way it would in production.
 	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer "+token {
 			w.WriteHeader(403)
@@ -35,6 +38,7 @@ func harness(t *testing.T, ipLine, existing string) (func(string) string, *atomi
 	}))
 	t.Cleanup(src.Close)
 	t.Cleanup(api.Close)
+	// The token file ends with a newline, as a mounted Secret written by a person often does; the reader must trim it.
 	p := filepath.Join(t.TempDir(), "token")
 	if err := os.WriteFile(p, []byte(token+"\n"), 0o600); err != nil {
 		t.Fatal(err)
@@ -49,6 +53,7 @@ func harness(t *testing.T, ipLine, existing string) (func(string) string, *atomi
 // capture runs fn with standard output and error redirected and returns both.
 func capture(t *testing.T, fn func()) (string, string) {
 	t.Helper()
+	// run prints to the process's standard streams, so the tests swap them for pipes; the originals are restored before reading.
 	oldOut, oldErr := os.Stdout, os.Stderr
 	ro, wo, _ := os.Pipe()
 	re, we, _ := os.Pipe()

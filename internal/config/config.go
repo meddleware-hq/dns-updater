@@ -45,6 +45,7 @@ const (
 
 // Load reads the settings through getenv (os.Getenv in the binary, a map in tests) and validates them.
 func Load(getenv func(string) string) (Config, error) {
+	// Defaults first, then the optional overrides below, then validate: one place decides what is acceptable.
 	c := Config{
 		APIBase:   orDefault(getenv("CF_API_BASE"), defaultAPIBase),
 		TokenFile: getenv("CF_API_TOKEN_FILE"),
@@ -55,6 +56,7 @@ func Load(getenv func(string) string) (Config, error) {
 		Comment:   getenv("RECORD_COMMENT"),
 		TTL:       defaultTTL,
 	}
+	// A TTL that is not a number is an error, not a silent default: a typo would otherwise change how long a wrong address can live.
 	if v := getenv("RECORD_TTL"); v != "" {
 		ttl, err := strconv.Atoi(v)
 		if err != nil {
@@ -62,6 +64,7 @@ func Load(getenv func(string) string) (Config, error) {
 		}
 		c.TTL = ttl
 	}
+	// The timeout bounds a run that would otherwise hang; the ceiling keeps it shorter than the CronJob's own deadline.
 	if v := getenv("HTTP_TIMEOUT"); v != "" {
 		d, err := time.ParseDuration(v)
 		if err != nil || d <= 0 || d > 2*time.Minute {
@@ -74,6 +77,7 @@ func Load(getenv func(string) string) (Config, error) {
 
 // validate refuses a missing or unsafe setting. Messages name the setting, never its value (a value may be a secret's path or a zone).
 func (c Config) validate() error {
+	// The three settings with no safe default: each is named in the error, none is echoed.
 	for name, v := range map[string]string{"CF_API_TOKEN_FILE": c.TokenFile, "CF_ZONE_ID": c.ZoneID, "DNS_RECORD": c.Record} {
 		if v == "" {
 			return fmt.Errorf("%s is required", name)
@@ -83,6 +87,7 @@ func (c Config) validate() error {
 	if len(c.ZoneID) != 32 || strings.Trim(c.ZoneID, "0123456789abcdef") != "" {
 		return errors.New("CF_ZONE_ID is not a 32-character zone id")
 	}
+	// One concrete host name: a wildcard or a path-like value could make the program list or change more than the one record it is for.
 	if !strings.Contains(c.Record, ".") || strings.ContainsAny(c.Record, "*/ ?#@") {
 		return errors.New("DNS_RECORD must be one fully qualified host name (no wildcard)")
 	}
@@ -109,6 +114,7 @@ func isLoopback(host string) bool {
 
 // ReadToken returns the token from the file, trimmed. It refuses an empty file and a file that holds more than one line.
 func (c Config) ReadToken() (string, error) {
+	// The error never names the path: it is a mount point, but the habit is to say nothing about where a credential lives.
 	b, err := os.ReadFile(c.TokenFile)
 	if err != nil {
 		return "", errors.New("the token file cannot be read")
