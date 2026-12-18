@@ -1,0 +1,15 @@
+# dns-updater
+
+> A small Go program that keeps one DNS-only A record in Cloudflare equal to the public IPv4 address of the network it runs on, then exits. Standard library only; run on a schedule.
+
+## Behaviour
+
+- Detects the address through Cloudflare's trace endpoint and refuses anything that is not a public unicast IPv4 address.
+- Creates, updates or leaves one A record (always DNS-only); refuses if more than one record has the name; never deletes.
+- The API token is read from a mounted file and is never printed.
+
+## Files
+
+- cmd/dns-updater: flags and one run.
+- internal/config, internal/ipdetect, internal/cloudflare, internal/syncer: settings, address rules, API client, decision table.
+- README.md: configuration and the token's permissions. SECURITY.md: invariants.
