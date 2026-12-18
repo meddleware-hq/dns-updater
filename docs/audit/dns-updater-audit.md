@@ -35,7 +35,7 @@ A short batch program. It asks Cloudflare's trace endpoint which address it is s
 | Actor / authority | What it holds or proves | What it can do | What bounds it |
 | --- | --- | --- | --- |
 | The address source (`1.1.1.1`, Cloudflare) | the observed address | report a wrong address | TLS; validation refuses non-public and non-IPv4 answers; a wrong *public* address would be published (F2) |
-| The API token's holder | Zone DNS Edit on one zone | change any record in that zone | the token lives only in the Secret this Job mounts; expiry; rotation (F1) |
+| The API token's holder | the DNS permission with Edit access, on one zone | change any record in that zone | the token lives only in the Secret this Job mounts; expiry; rotation (F1) |
 | This program | the token for one run | change one record | it names one record, lists before it writes, refuses ambiguity, never deletes |
 | A network attacker | nothing | read or alter traffic | TLS on both calls; redirects refused so the token only goes to the configured host |
 | Anyone on the internet | nothing | read the published address | by design (the record is public); see the workspace's `CLOUDFLARE.md` §2.9 |
