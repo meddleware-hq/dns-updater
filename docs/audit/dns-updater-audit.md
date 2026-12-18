@@ -13,7 +13,7 @@
 **Deployment status:** unreleased; manifests prepared in the workspace (`post-bootstrap/dns-updater`); the API token is the maintainer's to create
 **Review date:** 2026-12-18
 **Reviewer:** Internal review
-**Severity ceiling:** Medium — a leaked token can edit every record in its zone, and a wrong address published would send the seed's traffic (and a user's connections) to another host. Realised ceiling at this pass: **Low** (F1, F2), both with a recorded owner.
+**Severity ceiling:** Medium — a leaked token can edit every record in its zone, and a wrong address published would send the seed's traffic (and a user's connections) to another host. Realised ceiling at this pass: **Low** (F1, F2), both accepted with the reasons recorded.
 **Status:** first-pass baseline (2026-12-18)
 
 **Front matter (DOCS, CONF):**
@@ -51,7 +51,7 @@ In scope: `cmd/dns-updater`, `internal/*`, `Dockerfile`, `.github/workflows/*`, 
 ## Findings
 
 ### F1 — The API token can edit every record in its zone
-**Severity:** Low   **Disposition:** DEFERRED (accepted; revisit if Cloudflare offers per-record scopes)
+**Severity:** Low   **Disposition:** ACCEPTED (revisit if Cloudflare offers per-record scopes)
 **Where:** the token (not this repository)
 **Issue:** a Cloudflare API token is scoped to a zone, not a record, so the credential this program needs can also change every other record in that zone.
 **Impact:** a stolen token could redirect hostnames of the zone.
