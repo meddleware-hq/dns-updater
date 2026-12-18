@@ -32,7 +32,7 @@ Flags: `-dry-run` (detect and read, never write), `-version`.
 
 ## The token
 
-Create it in the Cloudflare dashboard: **My Profile → API Tokens → Create Token → Create Custom Token**, the permission **DNS** with access **Edit** (nothing under **Zone**; the program is given the zone id), resource **Include · Specific zone ·** the one zone,
+Create it in the Cloudflare dashboard: **My Profile → API Tokens → Create Token → Create Custom Token**, the permission **DNS** with access **Edit** (not **DNS Settings**; nothing under **Zone**; the program is given the zone id), resource **Include · Specific zone ·** the one zone,
 an expiry (one year is reasonable; set a reminder four weeks before), and no client-IP filter (the address it protects is the one that changes). A token cannot be limited to a single record: it can edit every record in
 that zone, so it lives only in a Secret that this one Job mounts, and it is rotated by creating a new one and deleting the old.
 
