@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-19
+
+### Changed
+
+- Published from the GitHub organisation `meddleware-hq`: the repository moved, so the release signature, provenance and registry namespace follow. No code change.
+
 ## [0.0.1] - 2026-12-18
 
 ### Added
