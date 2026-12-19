@@ -1,4 +1,4 @@
-module github.com/meddleware-org/dns-updater
+module github.com/meddleware-hq/dns-updater
 
 go 1.26.6
 

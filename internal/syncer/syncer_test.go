@@ -7,7 +7,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/meddleware-org/dns-updater/internal/cloudflare"
+	"github.com/meddleware-hq/dns-updater/internal/cloudflare"
 )
 
 // fake is an in-memory API that counts writes.

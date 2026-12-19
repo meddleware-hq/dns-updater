@@ -9,7 +9,7 @@ import (
 	"errors"
 	"net/netip"
 
-	"github.com/meddleware-org/dns-updater/internal/cloudflare"
+	"github.com/meddleware-hq/dns-updater/internal/cloudflare"
 )
 
 // API is the part of the Cloudflare client the syncer uses (a fake in tests).

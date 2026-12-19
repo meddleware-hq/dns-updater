@@ -43,4 +43,4 @@ go vet ./... && go test -race ./... && golangci-lint run ./...
 podman build --build-arg VERSION=dev -t dns-updater:dev .
 ```
 
-Published images (`quay.io/meddleware-org/dns-updater`, also on Docker Hub) are signed keyless with cosign by `docker-publish.yml` on a `v*` tag.
+Published images (`quay.io/meddleware/dns-updater`, also on Docker Hub) are signed keyless with cosign by `docker-publish.yml` on a `v*` tag.
