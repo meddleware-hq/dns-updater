@@ -14,10 +14,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/meddleware-org/dns-updater/internal/cloudflare"
-	"github.com/meddleware-org/dns-updater/internal/config"
-	"github.com/meddleware-org/dns-updater/internal/ipdetect"
-	"github.com/meddleware-org/dns-updater/internal/syncer"
+	"github.com/meddleware-hq/dns-updater/internal/cloudflare"
+	"github.com/meddleware-hq/dns-updater/internal/config"
+	"github.com/meddleware-hq/dns-updater/internal/ipdetect"
+	"github.com/meddleware-hq/dns-updater/internal/syncer"
 )
 
 // version is set at build time (-X main.version).

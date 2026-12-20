@@ -6,7 +6,7 @@ This policy covers security issues in:
 
 - The Go binary (`cmd/dns-updater`, `internal/*`): publishing a wrong address, writing to a record other than the configured one, leaking the API token or the address.
 - The container image build (`Dockerfile`).
-- The published images at `quay.io/meddleware-org/dns-updater` and `docker.io/meddleware/dns-updater`.
+- The published images at `quay.io/meddleware/dns-updater` and `docker.io/meddleware/dns-updater`.
 
 It does not cover Cloudflare's API, the Go standard library (report to the [Go security team](https://go.dev/security)), or operator misconfiguration (a token with wider permissions than documented).
 

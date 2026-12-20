@@ -34,9 +34,9 @@ FROM scratch
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="Keeps one DNS-only A record at the public IPv4 address of the network it runs on (a Cloudflare API client, run on a schedule)."
-ARG SOURCE_URL="https://github.com/meddleware-org/dns-updater"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/dns-updater#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/dns-updater"
+ARG SOURCE_URL="https://github.com/meddleware-hq/dns-updater"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/dns-updater#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/dns-updater"
 
 LABEL org.opencontainers.image.title="dns-updater" \
       org.opencontainers.image.description="${DESCRIPTION}" \
