@@ -1,7 +1,7 @@
 # ── Build stage ───────────────────────────────────────────────────────────────
 # Base pinned by digest for reproducible builds; the tag is kept for readability (same builder as platform-probe).
 # The builder runs on the BUILD host's architecture and cross-compiles (pure Go, CGO off).
-FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS builder
 
 ARG VERSION=dev
 # Set by BuildKit/podman from --platform; a plain builder that leaves them empty fails the guard below.
